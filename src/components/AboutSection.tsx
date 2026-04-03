@@ -18,9 +18,9 @@ const AboutSection = () => (
         </p>
         <div className="mt-8 grid grid-cols-3 gap-6">
           {[
-            { num: "50+", label: "Seats" },
+            { num: "15+", label: "Seats" },
             { num: "24/7", label: "Access" },
-            { num: "100+", label: "Members" },
+            { num: "50+", label: "Members" },
           ].map((stat) => (
             <div key={stat.label}>
               <p className="text-2xl md:text-3xl font-heading font-bold text-primary">{stat.num}</p>

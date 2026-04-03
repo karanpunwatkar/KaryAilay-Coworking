@@ -2,12 +2,31 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { useState } from "react";
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", phone: "" });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Thank you! We'll get back to you soon.");
-    setFormData({ name: "", email: "", message: "" });
+    const formDataToSend = new FormData();
+    formDataToSend.append("access_key", "3af414ca-201b-43a5-b4f6-e9de22a84c26"); // 👉 paste your key here
+    formDataToSend.append("name", formData.name);
+    formDataToSend.append("email", formData.email);
+    formDataToSend.append("phone", formData.phone);
+    formDataToSend.append("message", formData.message);
+
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formDataToSend,
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          alert("Message sent successfully!");
+        } else {
+          alert("Something went wrong");
+        }
+      });
+    setFormData({ name: "", email: "", message: "", phone: "" });
   };
 
   return (
@@ -41,7 +60,7 @@ const ContactSection = () => {
                 <div>
                   <p className="font-heading font-semibold text-foreground">Email</p>
                   <a href="mailto:ranjitmaane@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                    ranjitmaane@gmail.com
+                    karyailaycoworking@gmail.com
                   </a>
                 </div>
               </div>
@@ -63,7 +82,7 @@ const ContactSection = () => {
             <div className="rounded-2xl overflow-hidden border border-border shadow-lg">
               <iframe
                 title="KaryAilay Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.2!2d73.77!3d18.57!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDM0JzEyLjAiTiA3M8KwNDYnMTIuMCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.0904903235737!2d73.77546877592822!3d18.569958667662345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf69aea906d7%3A0x7bc4cb9b21305f99!2sKaryAilay%20Co-Working!5e0!3m2!1sen!2sin!4v1775207430435!5m2!1sen!2sin"
                 width="100%"
                 height="250"
                 style={{ border: 0 }}
@@ -96,6 +115,17 @@ const ContactSection = () => {
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
                 placeholder="john@example.com"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">Phone</label>
+              <input
+                type="text"
+                required
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
+                placeholder="1234567890"
               />
             </div>
             <div>

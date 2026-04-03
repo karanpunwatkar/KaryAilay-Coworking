@@ -1,12 +1,12 @@
-import { Monitor, DoorOpen, Wifi, Users, Clock, Printer } from "lucide-react";
+import { Coffee, Wifi, Users, Clock, Lock } from "lucide-react";
 
 const services = [
-  { icon: Monitor, title: "Dedicated Desks", desc: "Your personal workstation with ergonomic setup and ample space." },
-  { icon: DoorOpen, title: "Private Cabins", desc: "Sound-proof cabins for focused work and private calls." },
+  { icon: Coffee, title: "Complimentary Beverage", desc: "Enjoy one complimentary chai or coffee daily. Additional beverages are available at a nominal cost." },
+  { icon: Users, title: "Community & Networking", desc: "Engage with a vibrant community of founders, freelancers, and professionals through regular events." },
   { icon: Wifi, title: "High-Speed WiFi", desc: "Blazing-fast internet with backup for uninterrupted connectivity." },
   { icon: Users, title: "Meeting Rooms", desc: "Fully equipped conference rooms for team meetings and pitches." },
   { icon: Clock, title: "24/7 Access", desc: "Round-the-clock access for members who work on their own schedule." },
-  { icon: Printer, title: "Print & Scan", desc: "Complimentary printing and scanning facilities for all members." },
+  { icon: Lock, title: "Secure Storage", desc: "Access personal lockers to safely store your belongings with ease." },
 ];
 
 const ServicesSection = () => (

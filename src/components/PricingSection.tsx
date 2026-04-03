@@ -3,21 +3,21 @@ import { Check, Star } from "lucide-react";
 const plans = [
   {
     title: "Half Day Pass",
-    price: "₹250",
-    duration: "per session · 4 hours",
-    features: ["Flexible 4-hour access", "WiFi & power backup", "Complimentary tea or coffee"],
+    price: "₹199",
+    duration: "per session · 5 hours",
+    features: ["Flexible 5-hour access", "WiFi & power backup", "Complimentary 1 tea or 1 coffee"],
     popular: false,
   },
   {
     title: "Full Day Pass",
-    price: "₹500",
+    price: "₹349",
     duration: "per day · 9 hours",
-    features: ["Full 9-hour access", "Dedicated desk", "Locker access", "Unlimited tea & coffee"],
+    features: ["Full 9-hour access", "Dedicated desk", "Locker access", "1 tea & 1 coffee"],
     popular: true,
   },
   {
     title: "Monthly Membership",
-    price: "₹4,000",
+    price: "₹3,999",
     duration: "per month · unlimited days",
     features: ["Fixed dedicated seat", "Unlimited access", "Priority booking", "Community access"],
     popular: false,
@@ -37,11 +37,10 @@ const PricingSection = () => (
         {plans.map((plan) => (
           <div
             key={plan.title}
-            className={`relative bg-card rounded-2xl p-8 text-left hover-lift border transition-all ${
-              plan.popular
-                ? "border-primary shadow-2xl scale-[1.03] md:scale-105 ring-2 ring-primary/20"
-                : "border-border shadow-lg"
-            }`}
+            className={`relative bg-card rounded-2xl p-8 text-left hover-lift border transition-all ${plan.popular
+              ? "border-primary shadow-2xl scale-[1.03] md:scale-105 ring-2 ring-primary/20"
+              : "border-border shadow-lg"
+              }`}
           >
             {plan.popular && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 gradient-orange text-primary-foreground text-xs font-bold px-4 py-1.5 rounded-full flex items-center gap-1 shadow-lg">
@@ -66,11 +65,10 @@ const PricingSection = () => (
 
             <a
               href="#contact"
-              className={`mt-8 block text-center py-3.5 rounded-xl font-semibold transition-all ${
-                plan.popular
-                  ? "gradient-orange text-primary-foreground hover:opacity-90"
-                  : "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground"
-              }`}
+              className={`mt-8 block text-center py-3.5 rounded-xl font-semibold transition-all ${plan.popular
+                ? "gradient-orange text-primary-foreground hover:opacity-90"
+                : "bg-secondary text-secondary-foreground hover:bg-primary hover:text-primary-foreground"
+                }`}
             >
               Get Started
             </a>

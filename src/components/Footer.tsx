@@ -41,7 +41,7 @@ const Footer = () => (
       </div>
       <div className="border-t border-background/10 pt-8 text-center">
         <p className="text-background/40 text-sm">
-          © {new Date().getFullYear()} KaryAilay Co-Working. All rights reserved.
+          © {new Date().getFullYear()} Team KaryAilay. All rights reserved.
         </p>
       </div>
     </div>
